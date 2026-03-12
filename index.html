@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>To‑Do List</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="page-bg"></div>
+    <main class="app">
+        <header class="app-header">
+            <div class="brand">
+                <h1>Tasks</h1>
+            </div>
+            <div class="header-actions">
+                <button id="clear-all" class="ghost">Clear All</button>
+            </div>
+        </header>
+
+        <section class="creator">
+            <input id="new-title" placeholder="Task title" aria-label="Task title">
+            <input id="new-due" type="date" aria-label="Due date">
+            <select id="priority-select" aria-label="Priority">
+                <option value="urgent">Urgent</option>
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+            </select>
+            <button id="add-btn" class="primary">Add Task</button>
+        </section>
+
+        <section class="controls">
+            <div class="filters" role="tablist">
+                <button data-filter="all" class="active">All</button>
+                <button data-filter="pending">Pending</button>
+                <button data-filter="completed">Completed</button>
+            </div>
+            <div class="priority-filters">
+                <button data-filter="all-priority" class="active">All priorities</button>
+                <button data-filter="urgent">Urgent</button>
+                <button data-filter="high">High</button>
+                <button data-filter="medium">Medium</button>
+                <button data-filter="low">Low</button>
+            </div>
+        </section>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <footer class="footer">
+            <span id="count">0 tasks</span>
+        </footer>
+    </main>
+    <script src="index.js" defer></script>
+</body>
+</html>
